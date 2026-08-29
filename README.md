@@ -1,64 +1,86 @@
-# Technopat Sosyal AI Asistan
+# Technopat Sosyal AI Assistant
 
-Technopat Sosyal moderasyon iş akışlarını hızlandırmak için geliştirilmiş, Chrome Manifest V3 tabanlı yapay zekâ destekli yardımcı eklenti.
+AI-powered moderation assistant built as a Chrome Manifest V3 extension for Technopat Sosyal / XenForo moderation workflows.
 
-## Özellikler
+The project focuses on reducing repetitive moderator work while preserving meaning-sensitive details in user content. It integrates the OpenAI API for text operations and Firestore REST endpoints for configuration, role and usage controls.
 
-- Yapay zekâ ile başlık üretme ve başlık düzeltme
-- Ana metin ve bilgi kutucuğu metinlerini düzenleme
-- Tek komutla birden fazla düzenleme işlemini çalıştırma
-- OpenAI API entegrasyonu ve görev bazlı model ayarları
-- Başlıklardaki para ifadeleri ve karşılaştırma yapıları gibi anlam taşıyan öğeleri korumaya yönelik doğrulama katmanı
-- XenForo/Technopat Sosyal sayfalarına entegre içerik araçları
-- Kullanıcı bazlı kullanım/rol kontrolleri için Firestore REST entegrasyonu
-- Chrome Manifest V3 service worker mimarisi
+> Current public version: **v1.2.8**
 
-## Teknolojiler
+## Highlights
 
-JavaScript, Chrome Extensions (Manifest V3), OpenAI API, Firestore REST API, HTML/CSS ve XenForo tabanlı web arayüzü entegrasyonu.
+- AI-assisted title generation and title rewriting
+- Main-content and information-box text correction
+- One-command multi-field correction with `Alt+T`
+- OpenAI API integration with task-specific model settings
+- Integrity checks for meaning-sensitive title elements such as prices and comparison structures
+- XenForo / Technopat Sosyal page integration through content scripts
+- Firestore REST integration for configuration, role and usage controls
+- Chrome Manifest V3 service-worker architecture
+- Local storage for user-provided OpenAI API keys
 
-## Kurulum
+## Tech stack
 
-1. Depoyu klonlayın veya ZIP olarak indirin.
-2. `background/firebaseConfig.example.js` dosyasını `background/firebaseConfig.js` adıyla kopyalayın.
-3. Kendi Firebase Web App yapılandırmanızı bu dosyaya girin.
-4. Chrome'da `chrome://extensions` sayfasını açın.
-5. **Geliştirici modu**nu etkinleştirin.
-6. **Paketlenmemiş öğe yükle** seçeneğiyle proje klasörünü seçin.
-7. Eklenti arayüzünden kendi OpenAI API anahtarınızı ekleyin.
+- JavaScript
+- Chrome Extensions — Manifest V3
+- OpenAI API
+- Firestore REST API
+- HTML / CSS
+- XenForo front-end integration
 
-## Güvenlik
-
-- OpenAI anahtarları kaynak koda gömülmemelidir.
-- Kullanıcı tarafından girilen OpenAI anahtarları uzantının yerel depolama alanında tutulur.
-- `background/firebaseConfig.js` Git tarafından yok sayılır; public repoya gerçek ortam yapılandırması koymayın.
-- Firebase Web API anahtarı tek başına sunucu sırrı olarak değerlendirilmemelidir; **Firestore Security Rules** yine de doğru şekilde sınırlandırılmalıdır.
-- Public sürümde yerel yetki/kullanım limiti bypass'ı varsayılan olarak kapalıdır.
-
-## Repository yapısı
+## Architecture
 
 ```text
-background/   Service worker, OpenAI ve Firestore entegrasyonu
-content/      Site içine enjekte edilen arayüz ve iş mantığı
-popup/        Eklenti ayar arayüzü
-shared/       Ortak yardımcı fonksiyonlar ve varsayılanlar
-icons/        Eklenti ikonları
-manifest.json Chrome Manifest V3 tanımı
+background/   Service worker, OpenAI and Firestore integration
+content/      Page integration, injected UI and moderation workflow logic
+popup/        Extension settings interface
+shared/       Shared defaults, API-key handling and title-integrity helpers
+icons/        Extension assets
+manifest.json Chrome Manifest V3 definition
 ```
 
-## Public yayın öncesi kontrol listesi
+For a more detailed overview, see [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
-- [x] Public pakette gerçek Firebase yapılandırması kaldırıldı
-- [x] Gerçek API anahtarı/token için kaynak taraması yapıldı
-- [x] `firebaseConfig.js` Git tarafından yok sayılıyor
-- [x] Yerel yetki/kullanım limiti bypass'ı public sürümde varsayılan olarak kapalı
-- [ ] Firestore Security Rules üretim ortamına göre gözden geçirilmeli
-- [ ] Güncel ekran görüntüleri README'ye eklenebilir
+## Installation
 
-## Geliştirici
+1. Clone the repository or download it as a ZIP.
+2. Copy `background/firebaseConfig.example.js` to `background/firebaseConfig.js`.
+3. Add your own Firebase Web App configuration to that file.
+4. Open `chrome://extensions` in Chrome.
+5. Enable **Developer mode**.
+6. Choose **Load unpacked** and select the project directory.
+7. Add your own OpenAI API key from the extension interface.
+
+## Security notes
+
+- No production OpenAI API key is committed to the repository.
+- User-provided OpenAI keys are stored in the extension's local Chrome storage.
+- `background/firebaseConfig.js` is excluded from Git; only an example configuration is public.
+- A Firebase Web API key is not a server-side secret by itself, but Firestore Security Rules still need to be configured correctly.
+- The public build has the local full-access / usage-limit override disabled by default.
+
+See [`SECURITY.md`](SECURITY.md) for additional notes.
+
+## Public-release checklist
+
+- [x] Production Firebase configuration removed
+- [x] Source scanned for embedded OpenAI / Firebase key patterns
+- [x] `firebaseConfig.js` excluded from Git
+- [x] Local full-access override disabled in the public build
+- [ ] Firestore Security Rules should be reviewed for each production deployment
+- [ ] Current UI screenshots can be added to the repository
+
+## About this repository
+
+This repository contains an independently developed moderation helper. It does not claim to be an official Technopat product. Site-specific integrations should only be used within the relevant platform's rules and with appropriate authorization.
+
+## Developer
 
 **Emir Can Ünlütaş**
 
-## Not
+---
 
-Bu depo bağımsız olarak geliştirilen bir moderasyon yardımcı aracını içerir. Technopat'ın resmî ürünü olduğu iddiasını taşımaz. Siteye özel entegrasyonlar ilgili platformun kuralları ve yetkilendirmeleri çerçevesinde kullanılmalıdır.
+## Türkçe
+
+Technopat Sosyal moderasyon iş akışlarını hızlandırmak için geliştirilmiş, Chrome Manifest V3 tabanlı yapay zekâ destekli moderasyon yardımcı eklentisidir.
+
+Başlık üretme/düzeltme, ana metin ve bilgi kutucuğu düzenleme, tek komutla toplu düzeltme, OpenAI API entegrasyonu, anlam taşıyan başlık öğelerini korumaya yönelik doğrulama katmanı ve Firestore tabanlı rol/kullanım kontrolleri içerir.
