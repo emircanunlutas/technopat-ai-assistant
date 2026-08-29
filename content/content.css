@@ -1,0 +1,1012 @@
+/* --- Main Corrector Container --- */
+.tp-ai-corrector-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+}
+
+.tp-ai-correct-button, .tp-ai-custom-fields-button, .tp-ai-options-button, .tp-ai-action-button {
+    flex-shrink: 0;
+}
+
+.tp-ai-options-button {
+    padding-left: 10px;
+    padding-right: 10px;
+}
+.tp-ai-custom-fields-button .fa-list-alt {
+    color: #81c784;
+}
+
+/* New Action Buttons (Undo, Diff) */
+.tp-ai-action-button {
+    background-color: #333;
+    border: 1px solid #555;
+    color: #ccc;
+    border-radius: 4px;
+    padding: 5px 10px;
+    cursor: pointer;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.2s;
+}
+.tp-ai-action-button:hover {
+    background-color: #444;
+    color: #fff;
+    border-color: #777;
+}
+.tp-ai-action-button.undo i { color: #e57373; }
+.tp-ai-action-button.diff i { color: #64b5f6; }
+
+
+/* --- Options Panel (Modernized) --- */
+.tp-ai-options-panel {
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 12px;
+    background-color: #27272a; /* Zinc-900 match */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    animation: slideDown 0.2s ease-out;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    max-width: 600px;
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.tp-ai-panel-header {
+    font-size: 12px;
+    font-weight: 700;
+    color: #71717a; /* Zinc-500 */
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+}
+
+/* Chip Grid for Formatting */
+.tp-ai-chip-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* Chip Style Checkboxes */
+.tp-ai-option-chip {
+    position: relative;
+    cursor: pointer;
+    user-select: none;
+}
+
+.tp-ai-option-chip input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+
+.tp-ai-option-chip span {
+    display: inline-block;
+    padding: 6px 12px;
+    background-color: #18181b; /* Zinc-950 */
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 99px;
+    color: #a1a1aa;
+    font-size: 12px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.tp-ai-option-chip span:hover {
+    background-color: #3f3f46;
+    color: #f4f4f5;
+}
+
+/* Checked State */
+.tp-ai-option-chip input:checked + span {
+    background-color: rgba(144, 196, 106, 0.15); /* Primary Dim */
+    color: #90C46A; /* Primary */
+    border-color: #90C46A;
+    font-weight: 600;
+    box-shadow: 0 0 0 1px rgba(144, 196, 106, 0.2);
+}
+
+/* Extra Instructions Textarea */
+.tp-ai-extra-instructions {
+    width: 100%;
+    min-height: 80px;
+    background-color: #18181b;
+    color: #f4f4f5;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    padding: 12px;
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.5;
+    resize: vertical;
+    transition: border-color 0.2s;
+}
+.tp-ai-extra-instructions:focus {
+    outline: none;
+    border-color: #90C46A;
+    background-color: #202023;
+}
+.tp-ai-extra-instructions::placeholder {
+    color: #52525b;
+}
+
+
+/* --- Title Buttons --- */
+.tp-ai-title-buttons {
+    display: flex;
+    gap: 5px;
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+.tp-ai-title-button {
+    background: #4f4f4f;
+    border: 1px solid #666;
+    color: #e0e0e0;
+    cursor: pointer;
+    padding: 4px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    border-radius: 4px;
+    line-height: 1;
+}
+.tp-ai-title-button:hover:not(:disabled) {
+    background-color: #5a5a5a;
+    color: #fff;
+}
+.tp-ai-title-button .fa {
+    font-size: 14px;
+}
+
+/* Styles for when title buttons are in the main panel */
+.tp-ai-corrector-container .tp-ai-title-button {
+    position: static;
+    transform: none;
+    background-color: transparent;
+    border: 1px solid #4f4f4f;
+    gap: 6px;
+    padding: 6px 10px;
+}
+.tp-ai-corrector-container .tp-ai-title-button:hover:not(:disabled) {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* --- Common Modal Styles --- */
+.tp-ai-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    backdrop-filter: blur(8px);
+}
+
+.tp-ai-modal-content {
+    background: #18181b;
+    padding: 0;
+    border-radius: 16px; 
+    width: 95%; /* Wider UI */
+    max-width: 1200px; /* Wider UI */
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 25px 80px rgba(0,0,0,0.5);
+    animation: fadeIn 0.2s ease-out;
+    display: flex;
+    flex-direction: column;
+    max-height: 90vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    position: relative; 
+    overflow: visible; 
+}
+
+/* Manual Input Modal specific sizing */
+.manual-input-modal {
+    max-width: 800px !important;
+}
+
+.tp-ai-modal-info-box {
+    background-color: rgba(144, 196, 106, 0.1);
+    border-left: 4px solid #90C46A;
+    color: #e4e4e7;
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+.tp-ai-modal-header {
+    padding: 16px 24px;
+    border-bottom: 1px solid #27272a;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #202023;
+    border-radius: 16px 16px 0 0;
+}
+.tp-ai-modal-header h3 {
+    margin: 0;
+    color: #e4e4e7;
+    font-size: 18px;
+    font-weight: 600;
+}
+.tp-ai-modal-body {
+    padding: 0; /* Edge to edge diff view */
+    overflow-y: auto;
+    color: #aaa;
+    display: flex;
+    flex-direction: column;
+    background: #18181b;
+}
+.tp-ai-modal-footer {
+    padding: 16px 24px;
+    border-top: 1px solid #27272a;
+    background: #202023;
+    border-radius: 0 0 16px 16px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.98); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* List Modal */
+.tp-ai-modal-list {
+    list-style: none;
+    padding: 20px;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.tp-ai-modal-list li {
+    padding: 14px 16px;
+    background: #2c2c2c;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 1px solid #444;
+}
+.tp-ai-modal-list li:hover {
+    background-color: #363636;
+    border-color: #90C46A;
+}
+.tp-ai-modal-list li strong {
+    color: #90C46A;
+}
+
+/* --- DIFF VIEWER (ULTIMATE PRO) --- */
+
+.tp-ai-diff-view {
+    padding: 30px;
+    font-family: 'Segoe UI', 'Roboto', Helvetica, Arial, sans-serif; /* Readable font for Rich Text */
+    font-size: 15px;
+    line-height: 1.8;
+    color: #d4d4d8; /* Zinc-300 */
+    white-space: pre-wrap;
+    word-break: break-word;
+    background-color: #18181b;
+}
+
+/* Raw Mode Specifics */
+.tp-ai-diff-view.raw-mode {
+    font-family: 'JetBrains Mono', 'Menlo', 'Consolas', monospace;
+    font-size: 14px;
+}
+
+/* 1. Added Words (Green - Neon Highlight) */
+.diff-add {
+    background-color: rgba(34, 197, 94, 0.15); /* Green Tint */
+    color: #4ade80; /* Bright Green Text */
+    border-bottom: 2px solid #22c55e;
+    text-decoration: none;
+    padding: 0 2px;
+    border-radius: 2px;
+}
+
+/* 2. Removed Words (Red - Strikethrough) */
+.diff-rem {
+    color: #f87171; /* Red Text */
+    background-color: rgba(239, 68, 68, 0.1);
+    text-decoration: line-through;
+    opacity: 0.8;
+    padding: 0 2px;
+    border-radius: 2px;
+    margin-right: 2px;
+}
+
+/* 3. MODIFIED Words (Blue - The "Correction" Highlight) */
+.diff-mod {
+    background-color: rgba(59, 130, 246, 0.15); /* Blue Tint */
+    color: #60a5fa; /* Bright Blue Text */
+    border-bottom: 2px solid #3b82f6;
+    border-radius: 3px;
+    padding: 0 4px;
+    cursor: help;
+    position: relative;
+    transition: all 0.2s ease;
+    font-weight: 500;
+}
+
+.diff-mod:hover {
+    background-color: rgba(59, 130, 246, 0.3);
+    color: #93c5fd;
+}
+
+/* 4. Tooltip for "Modified" (Shows original text) */
+.diff-mod::after {
+    content: "Eskisi: " attr(data-original);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(-5px);
+    
+    background: #09090b; /* Zinc-950 */
+    color: #e4e4e7;
+    border: 1px solid #3f3f46;
+    padding: 6px 10px;
+    border-radius: 6px;
+    
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+    z-index: 100;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+    
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Tooltip Arrow */
+.diff-mod::before {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(-1px);
+    border-width: 5px;
+    border-style: solid;
+    border-color: #3f3f46 transparent transparent transparent;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.2s;
+}
+
+.diff-mod:hover::after,
+.diff-mod:hover::before {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(-10px);
+}
+
+/* --- DIFF HEADER TOGGLE --- */
+.diff-header-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.diff-mode-toggle {
+    display: flex;
+    background: #27272a;
+    padding: 3px;
+    border-radius: 8px;
+    border: 1px solid #3f3f46;
+}
+
+.diff-mode-option {
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #a1a1aa;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: all 0.2s;
+    user-select: none;
+}
+
+.diff-mode-option:hover {
+    color: #fff;
+}
+
+.diff-mode-option.active {
+    background: #3f3f46;
+    color: #fff;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+
+/* Buttons in Modal */
+.modal-btn {
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: transform 0.1s, background 0.2s;
+}
+.modal-btn:active { transform: scale(0.96); }
+
+.modal-btn.primary {
+    background: #90C46A;
+    color: #1a3800;
+}
+.modal-btn.primary:hover { background: #abef80; }
+.modal-btn.secondary {
+    background: #3f3f46;
+    color: #e4e4e7;
+}
+.modal-btn.secondary:hover { background: #52525b; }
+.modal-btn.copy-btn {
+    background: transparent;
+    color: #90C46A;
+    border: 1px solid #90C46A;
+}
+.modal-btn.copy-btn:hover { background: rgba(144, 196, 106, 0.1); }
+
+.tp-ai-modal-close-icon {
+    background: none; border: none; color: #71717a; cursor: pointer; font-size: 24px; padding: 0;
+    transition: color 0.2s;
+}
+.tp-ai-modal-close-icon:hover { color: #ef4444; }
+
+/* Loader animation for buttons */
+.loader {
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-bottom-color: transparent;
+  border-radius: 50%;
+  display: inline-block;
+  animation: rotation 1s linear infinite;
+}
+
+button.loading {
+    cursor: wait;
+    opacity: 0.8;
+}
+button .button-text {
+    vertical-align: middle;
+    margin-left: 8px;
+}
+button .loader {
+    vertical-align: middle;
+}
+
+@keyframes rotation {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* --- Toast Notification --- */
+.tp-ai-toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translate(-50%, 100px);
+  padding: 12px 20px;
+  border-radius: 8px;
+  background-color: #333;
+  color: white;
+  z-index: 10001;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+  transition: transform 0.5s ease;
+  visibility: hidden;
+  opacity: 0;
+}
+.tp-ai-toast.show {
+  transform: translate(-50%, 0);
+  visibility: visible;
+  opacity: 1;
+}
+.tp-ai-toast.success {
+  background-color: #4CAF50; 
+}
+.tp-ai-toast.error {
+  background-color: #f44336; 
+}
+.tp-ai-toast.info {
+  background-color: #2196F3; 
+}
+.tp-ai-toast.warning {
+  background-color: #f59e0b;
+  color: #111827;
+}
+
+/* --- Topic Limit Assistant Styles --- */
+.tp-limit-violation-row {
+    border-left: 4px solid #ef5350 !important;
+    background-color: rgba(239, 83, 80, 0.15) !important;
+}
+
+.tp-limit-history-row {
+    border-left: 4px solid #ffb74d !important; 
+}
+
+.tp-limit-warning-badge {
+    display: inline-block;
+    background-color: #ef4444;
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-left: 8px;
+    vertical-align: middle;
+}
+
+.tp-duplicate-row {
+    border-left: 4px solid #42a5f5 !important;
+}
+
+.tp-duplicate-warning-badge {
+    display: inline-block;
+    background-color: #42a5f5;
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-left: 8px;
+    vertical-align: middle;
+}
+
+/* --- Social In-Page Announcement --- */
+.tp-ai-social-announcement {
+    background: #3f51b5;
+    color: #fff;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    animation: fadeIn 0.5s ease-out;
+}
+.tp-ai-ann-text {
+    font-size: 14px;
+    font-weight: 500;
+    flex: 1;
+    margin-left: 12px;
+}
+.tp-ai-ann-img {
+    width: 32px;
+    height: 32px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+.tp-ai-ann-icon {
+    font-size: 24px;
+}
+.tp-ai-ann-close {
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.7);
+    font-size: 20px;
+    cursor: pointer;
+    margin-left: 12px;
+    padding: 0 4px;
+}
+.tp-ai-ann-close:hover {
+    color: #fff;
+}
+
+/* --- Modern Searchable Select --- */
+.tp-modern-select {
+    position: relative;
+    width: 100%;
+    font-family: inherit;
+    margin-bottom: 8px;
+}
+
+.tp-modern-select input.tp-select-trigger {
+    width: 100%;
+    padding: 10px 12px;
+    background-color: #27272a; /* Zinc-900 */
+    border: 1px solid #3f3f46; /* Zinc-700 */
+    color: #e4e4e7; /* Zinc-200 */
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: text;
+    transition: all 0.2s ease;
+}
+
+.tp-modern-select input.tp-select-trigger:focus {
+    border-color: #90C46A;
+    box-shadow: 0 0 0 2px rgba(144, 196, 106, 0.2);
+    outline: none;
+}
+
+.tp-select-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    max-height: 300px;
+    overflow-y: auto;
+    background-color: #18181b; /* Zinc-950 */
+    border: 1px solid #3f3f46;
+    border-radius: 6px;
+    margin-top: 4px;
+    z-index: 9999;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    display: none; 
+}
+
+.tp-select-dropdown.active {
+    display: block;
+    animation: fadeInSelect 0.15s ease-out;
+}
+
+@keyframes fadeInSelect {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.tp-select-option {
+    padding: 8px 12px;
+    color: #a1a1aa; /* Zinc-400 */
+    cursor: pointer;
+    font-size: 13px;
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+    transition: background 0.1s;
+    display: block;
+}
+.tp-select-option:last-child { border-bottom: none; }
+.tp-select-option:hover, .tp-select-option.highlighted {
+    background-color: #27272a;
+    color: #f4f4f5; /* Zinc-100 */
+}
+.tp-select-option.selected {
+    background-color: rgba(144, 196, 106, 0.15);
+    color: #90C46A;
+    font-weight: 600;
+}
+.tp-option-level-0 { padding-left: 12px; font-weight: 600; color: #e4e4e7; background: #202023; pointer-events: none; }
+.tp-option-level-1 { padding-left: 24px; }
+.tp-option-level-2 { padding-left: 36px; }
+.tp-option-level-3 { padding-left: 48px; }
+
+.tp-select-option.disabled {
+    opacity: 0.5;
+    cursor: default;
+    background: transparent !important;
+}
+
+/* --- IMAGE EDITOR & PREVIEW --- */
+
+.tp-vertical-buttons .file-delete {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+    top: 4px !important;
+    right: 4px !important;
+    height: auto !important;
+}
+
+.tp-img-edit-btn {
+    color: #ccc;
+    font-size: 12px;
+    cursor: pointer;
+    transition: color 0.2s;
+    margin-top: 2px;
+}
+.tp-img-edit-btn:hover { color: #90C46A; }
+
+.tp-img-preview-tooltip {
+    position: fixed;
+    z-index: 10000;
+    pointer-events: none;
+    background: rgba(0,0,0,0.85);
+    border: 1px solid #444;
+    border-radius: 8px;
+    padding: 6px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    max-width: 90vw;
+    display: none;
+    backdrop-filter: blur(5px);
+    animation: fadeInTooltip 0.2s ease-out;
+}
+@keyframes fadeInTooltip {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+.tp-img-preview-tooltip img {
+    width: auto; 
+    height: auto; 
+    max-width: 100%; 
+    max-height: 80vh; /* Default max height */
+    display: block; 
+    border-radius: 4px; 
+    object-fit: contain;
+}
+
+/* === NEW ZINC EDITOR (Apple Notes Style) === */
+.tp-editor-modal {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 100% !important;
+    background: #18181b !important; /* Zinc-950 */
+    border: none !important;
+    border-radius: 0 !important;
+    display: flex;
+    flex-direction: column;
+}
+
+.tp-editor-header {
+    height: 60px;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #18181b;
+    border-bottom: 1px solid #27272a;
+    flex-shrink: 0;
+}
+.tp-editor-header h3 { color: #f4f4f5; font-size: 16px; font-weight: 600; }
+
+.tp-editor-header-actions { display: flex; gap: 12px; }
+.tp-btn-icon {
+    background: transparent; border: none; color: #a1a1aa; 
+    width: 36px; height: 36px; border-radius: 8px; cursor: pointer;
+    font-size: 16px; display: flex; align-items: center; justify-content: center;
+    transition: 0.2s;
+}
+.tp-btn-icon:hover { background: #27272a; color: #fff; }
+.tp-btn-primary {
+    background: #90C46A; color: #1a2e05; padding: 0 16px; height: 36px;
+    border-radius: 99px; border: none; font-weight: 600; cursor: pointer;
+    font-size: 13px; display: flex; align-items: center; gap: 6px;
+}
+.tp-btn-primary:hover { background: #abef80; }
+
+.tp-editor-workspace {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    background: #18181b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Zoom/Pan Wrapper */
+.tp-canvas-viewport {
+    width: 100%; height: 100%; overflow: hidden; position: relative;
+    cursor: grab;
+}
+.tp-canvas-viewport.panning { cursor: grabbing; }
+
+.tp-canvas-wrapper {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform-origin: center center;
+    box-shadow: 0 0 50px rgba(0,0,0,0.5);
+    background-image: 
+        linear-gradient(45deg, #27272a 25%, transparent 25%), 
+        linear-gradient(-45deg, #27272a 25%, transparent 25%), 
+        linear-gradient(45deg, transparent 75%, #27272a 75%), 
+        linear-gradient(-45deg, transparent 75%, #27272a 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+    background-color: #202023;
+}
+
+/* Layers */
+.tp-canvas-layer {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+}
+/* Base layer */
+.tp-canvas-layer.base { z-index: 1; }
+/* Draw layer */
+.tp-canvas-layer.drawing { z-index: 2; }
+
+/* Custom Cursor - FIXED POSITION for accuracy */
+.tp-custom-cursor {
+    position: fixed; /* Changed from absolute to fixed */
+    border: 2px solid rgba(255,255,255,0.9);
+    box-shadow: 0 0 4px rgba(0,0,0,0.5);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 1000;
+    transform: translate(-50%, -50%); /* Center the circle on the coords */
+    display: none;
+    background: rgba(255,255,255,0.1);
+}
+
+/* --- Floating Toolbar (Apple Notes Style) --- */
+.tp-floating-dock {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(39, 39, 42, 0.85); /* Zinc-900 /w opacity */
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 6px;
+    border-radius: 99px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+    z-index: 50;
+    white-space: nowrap; /* Prevent wrapping */
+}
+
+.tp-tool-btn {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    color: #a1a1aa;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: 0.2s;
+    position: relative;
+    flex-shrink: 0;
+}
+.tp-tool-btn:hover { background: rgba(255,255,255,0.05); color: #fff; }
+.tp-tool-btn.active {
+    background: #fff;
+    color: #000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+.tp-dock-sep { width: 1px; height: 24px; background: rgba(255,255,255,0.1); margin: 0 4px; flex-shrink: 0; }
+
+/* Color Trigger Button (In Dock) */
+.tp-color-trigger-btn {
+    width: 40px; height: 40px; /* Slightly smaller than tools to look distinct */
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid rgba(255,255,255,0.2);
+    transition: transform 0.2s, border-color 0.2s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    flex-shrink: 0;
+    margin-left: 2px;
+}
+.tp-color-trigger-btn:hover {
+    transform: scale(1.1);
+    border-color: #fff;
+}
+
+/* --- Properties Popover (Redesigned) --- */
+.tp-props-panel {
+    position: absolute;
+    bottom: 90px;
+    /* Aligned with color trigger now */
+    right: 50%; /* Just a default, JS calculates better usually but handled via CSS flex logic in workspace */
+    left: auto;
+    transform: translateX(50%); /* Center over dock */
+    
+    background: #27272a;
+    border: 1px solid #3f3f46;
+    border-radius: 12px;
+    padding: 12px;
+    width: 260px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    z-index: 60;
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+    animation: slideUpFade 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.tp-props-panel.active { display: flex; }
+
+@keyframes slideUpFade {
+    from { opacity: 0; transform: translate(50%, 10px); }
+    to { opacity: 1; transform: translate(50%, 0); }
+}
+
+.tp-prop-row { display: flex; justify-content: space-between; align-items: center; }
+.tp-prop-label { font-size: 11px; font-weight: 600; color: #a1a1aa; text-transform: uppercase; }
+
+/* Color Picker */
+.tp-colors-grid { display: flex; gap: 8px; flex-wrap: wrap; }
+.tp-color-swatch {
+    width: 24px; height: 24px; border-radius: 50%; cursor: pointer;
+    border: 2px solid transparent; transition: 0.2s;
+    flex-shrink: 0;
+}
+.tp-color-swatch:hover { transform: scale(1.1); }
+.tp-color-swatch.active { border-color: #fff; box-shadow: 0 0 0 2px #27272a; }
+
+/* Rainbow Swatch in Panel */
+.tp-color-swatch.rainbow {
+    background: conic-gradient(red, yellow, lime, aqua, blue, magenta, red);
+    display: flex; align-items: center; justify-content: center;
+}
+/* Use SVG fill for icon inside rainbow */
+.tp-color-swatch.rainbow svg {
+    filter: drop-shadow(0 1px 1px rgba(0,0,0,0.5));
+}
+
+/* Slider */
+.tp-slider {
+    width: 100%; height: 4px; border-radius: 2px;
+    background: #3f3f46; outline: none; -webkit-appearance: none;
+}
+.tp-slider::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 16px; height: 16px;
+    background: #fff; border-radius: 50%; cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+/* Fill Toggle */
+.tp-toggle-group {
+    background: #18181b; padding: 2px; border-radius: 6px; display: flex;
+}
+.tp-toggle-opt {
+    padding: 4px 10px; font-size: 11px; color: #71717a; cursor: pointer; border-radius: 4px;
+    flex: 1; text-align: center; font-weight: 500;
+}
+.tp-toggle-opt.active { background: #3f3f46; color: #fff; }
+
+/* Zoom Badge */
+.tp-zoom-badge {
+    position: absolute;
+    bottom: 30px;
+    right: 30px;
+    background: rgba(0,0,0,0.6);
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 600;
+    pointer-events: none;
+    backdrop-filter: blur(4px);
+    z-index: 45;
+}
+
+/* ... (Mevcut CSS'in en altına ekle veya güncelle) ... */
+
+/* Secondary Button (Gray) */
+.tp-btn-secondary {
+    background: #3f3f46; /* Zinc-700 */
+    color: #e4e4e7;
+    padding: 0 16px; 
+    height: 36px;
+    border-radius: 99px; 
+    border: none; 
+    font-weight: 600; 
+    cursor: pointer;
+    font-size: 13px; 
+    display: flex; 
+    align-items: center; 
+    gap: 6px;
+    transition: 0.2s;
+}
+.tp-btn-secondary:hover {
+    background: #52525b; /* Zinc-600 */
+    color: #fff;
+}

@@ -1,0 +1,65 @@
+{
+  "manifest_version": 3,
+  "name": "Technopat Sosyal AI Asistan",
+  "version": "1.2.8",
+  "version_name": "1.2.8",
+  "minimum_chrome_version": "102",
+  "author": "Emir Can Ünlütaş",
+  "description": "Technopat Sosyal Moderasyon Ekibi için OpenAI API destekli yapay zeka asistanı.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://api.openai.com/*",
+    "https://firestore.googleapis.com/*",
+    "https://www.technopat.net/sosyal/*"
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background/background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.technopat.net/sosyal/*"
+      ],
+      "js": [
+        "content/content.js"
+      ],
+      "css": [
+        "content/content.css"
+      ]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "content/inject.js"
+      ],
+      "matches": [
+        "https://www.technopat.net/*"
+      ]
+    }
+  ],
+  "commands": {
+    "correct-all": {
+      "suggested_key": {
+        "default": "Alt+T"
+      },
+      "description": "Metin, başlık ve bilgi kutucuklarının tümünü düzeltir."
+    }
+  }
+}

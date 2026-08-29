@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technopat AI</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+
+    <!-- Top App Bar -->
+    <header class="m3-top-app-bar">
+        <div class="header-branding">
+            <img src="../icons/logo.svg" alt="Technopat" class="header-logo" id="header-logo">
+            <span class="header-title">AI Asistan</span>
+        </div>
+        <div class="version-chip" id="app-version">1.1</div>
+    </header>
+
+    <!-- Announcement Bar (Hidden by default) -->
+    <div id="announcement-bar" class="announcement-bar" style="display: none;">
+        <div class="ann-content">
+            <span id="ann-icon" class="ann-icon">📢</span>
+            <span id="ann-text">Duyuru metni buraya gelecek...</span>
+            <a id="ann-link" href="#" target="_blank" rel="noopener noreferrer" class="ann-link" style="display:none;">Detaylar &rarr;</a>
+        </div>
+        <button id="ann-close" class="ann-close-btn">&times;</button>
+    </div>
+
+    <!-- User Status Card -->
+    <div class="status-card-container">
+        <div id="status-card" class="status-card">
+            <div class="status-row-top">
+                <div class="rank-text" id="rank-display">
+                    <div class="rank-indicator-dot"></div>
+                    <span id="rank-label">Veri Bekleniyor...</span>
+                </div>
+                <div class="user-id-text" id="user-id-display">ID: ---</div>
+            </div>
+            
+            <div class="progress-container">
+                <div class="progress-bar" id="usage-progress"></div>
+            </div>
+
+            <div class="status-row-bottom">
+                <div class="usage-text" id="usage-text">...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Segmented Navigation (Tabs) -->
+    <div class="m3-tabs-container">
+        <nav class="m3-segmented-nav">
+            <button class="nav-segment active" data-tab="settings">Ayarlar</button>
+            <button class="nav-segment" data-tab="prompts">Komutlar</button>
+            <button class="nav-segment" data-tab="api">API</button>
+        </nav>
+    </div>
+
+    <!-- Scrollable Content -->
+    <main class="content-scroll">
+        
+        <!-- === SETTINGS PAGE === -->
+        <section id="settings" class="page active">
+            
+            <!-- Section: General -->
+            <div class="m3-label-text">Genel</div>
+            <div class="m3-surface-container">
+                <!-- Blocked Overlay (if limit reached or unauthorized) -->
+                <div id="blocked-overlay" class="blocked-overlay" style="display: none;">
+                    <div class="blocked-text">Erişim Engellendi</div>
+                    <div class="blocked-sub" id="blocked-reason">Yetkisiz Rütbe veya Limit Aşımı</div>
+                </div>
+
+                <div class="m3-list-item">
+                    <div class="text-content">
+                        <div class="item-headline">Başlık Asistanı</div>
+                        <div class="item-support">Konu açarken öneriler sunar</div>
+                    </div>
+                    <label class="m3-switch">
+                        <input type="checkbox" id="enable-title-features">
+                        <span class="track">
+                            <span class="handle">
+                                <svg class="icon-on" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                                <svg class="icon-off" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+                            </span>
+                        </span>
+                    </label>
+                </div>
+
+                <!-- [YENİ] Başlık Sayısı Ayarı -->
+                <div class="m3-list-item" id="title-count-container">
+                    <div class="text-content">
+                        <div class="item-headline">Başlık Sayısı</div>
+                        <div class="item-support">Üretilecek öneri adedi</div>
+                    </div>
+                    <div class="m3-select-wrapper" style="width: 70px;">
+                        <select id="title-count">
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="m3-divider"></div>
+
+                <div class="m3-list-item">
+                    <div class="text-content">
+                        <div class="item-headline">Kutucuk Düzeltici</div>
+                        <div class="item-support">Sistem özelliklerini düzenler</div>
+                    </div>
+                    <label class="m3-switch">
+                        <input type="checkbox" id="correct-custom-fields">
+                        <span class="track">
+                            <span class="handle"></span>
+                        </span>
+                    </label>
+                </div>
+                
+                <div class="m3-divider"></div>
+
+                <div class="m3-list-item">
+                    <div class="text-content">
+                        <div class="item-headline">Konu Limit & Çifte Kontrol</div>
+                        <div class="item-support">Aşım ve kopyaları işaretler</div>
+                    </div>
+                    <label class="m3-switch">
+                        <input type="checkbox" id="enable-topic-limit">
+                        <span class="track">
+                            <span class="handle"></span>
+                        </span>
+                    </label>
+                </div>
+
+                 <div class="m3-divider"></div>
+                 
+                 <div class="m3-list-item vertical">
+                    <div class="item-headline mb-8">Buton Konumu</div>
+                    <div class="m3-radio-row">
+                         <label class="radio-chip">
+                             <input type="radio" name="buttonPosition" value="title" checked>
+                             <span>Başlık Yanı</span>
+                         </label>
+                         <label class="radio-chip">
+                             <input type="radio" name="buttonPosition" value="panel">
+                             <span>Editör Üstü</span>
+                         </label>
+                    </div>
+                 </div>
+
+                 <!-- Developer Options Container -->
+                 <div id="developer-options-container" style="display: none;">
+                     <div class="m3-divider"></div>
+                     <div class="m3-list-item" style="background: rgba(250, 176, 5, 0.05);">
+                        <div class="text-content">
+                            <div class="item-headline" style="color: #fab005;">Geliştirici Logları</div>
+                            <div class="item-support">API isteklerini konsola basar</div>
+                        </div>
+                        <label class="m3-switch">
+                            <input type="checkbox" id="enable-verbose-logging">
+                            <span class="track">
+                                <span class="handle"></span>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section: Görsel Araçlar (YENİ) -->
+            <div class="m3-label-text">Görsel Araçlar</div>
+            <div class="m3-surface-container">
+                <div class="m3-list-item">
+                    <div class="text-content">
+                        <div class="item-headline">Görsel Editörü</div>
+                        <div class="item-support">Eklentiler için çizim ve sansür aracı</div>
+                    </div>
+                    <label class="m3-switch">
+                        <input type="checkbox" id="enable-image-editor">
+                        <span class="track">
+                            <span class="handle"></span>
+                        </span>
+                    </label>
+                </div>
+                <div class="m3-divider"></div>
+                <div class="m3-list-item">
+                    <div class="text-content">
+                        <div class="item-headline">Görsel Önizleme</div>
+                        <div class="item-support">Fare ile üzerine gelince büyüt</div>
+                    </div>
+                    <label class="m3-switch">
+                        <input type="checkbox" id="enable-image-preview">
+                        <span class="track">
+                            <span class="handle"></span>
+                        </span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Section: Limit Configuration (Modern UI) -->
+            <div class="m3-label-text">Limit & Kategori Ayarları</div>
+            <div class="m3-surface-container padding-16">
+                
+                <!-- Exclusions -->
+                <div class="tag-manager-section">
+                    <div class="item-headline mb-4">Muaf (İstisna) Kategoriler</div>
+                    <div class="item-support mb-8">Bu kategoriler limit ve çifte konu kontrolüne girmez.</div>
+                    
+                    <div class="tag-input-row">
+                        <input type="text" id="exclusion-input" class="modern-input" placeholder="Kategori adı yaz...">
+                        <button id="add-exclusion-btn" class="m3-fab-micro">+</button>
+                    </div>
+                    <div id="exclusions-list" class="tags-wrapper">
+                        <!-- Chips will be injected here -->
+                    </div>
+                </div>
+
+                <div class="m3-divider mt-12 mb-12"></div>
+
+                <!-- Custom Groups -->
+                <div class="tag-manager-section">
+                    <div class="item-headline mb-4">Ortak Limit Grupları</div>
+                    <div class="item-support mb-8">Birbirinin yerine geçen kategorileri gruplayın.</div>
+                    
+                    <div class="group-creator-row">
+                        <input type="text" id="new-group-name" class="modern-input" placeholder="Yeni Grup Adı (Örn: Laptoplar)">
+                        <button id="create-group-btn" class="text-btn">Grup Ekle</button>
+                    </div>
+
+                    <div id="groups-list-container" class="groups-container">
+                        <!-- Group blocks will be injected here -->
+                    </div>
+                </div>
+
+                <button id="reset-limits-btn" class="m3-filled-tonal-button danger mt-12" style="font-size:11px; padding:8px;">
+                    Varsayılan Ayarlara Dön
+                </button>
+
+            </div>
+
+            <!-- Section: AI Models -->
+            <div class="header-row">
+                <div class="m3-label-text">Yapay Zeka Modelleri</div>
+                <button id="refresh-models-btn" class="text-btn">Yenile</button>
+            </div>
+            <div id="model-status" class="status-text"></div>
+
+            <div class="m3-surface-container">
+                <!-- Ana Metin -->
+                <div class="m3-list-item column-align">
+                    <div class="row-spread">
+                        <div class="item-headline">Ana Metin</div>
+                        <label class="chip-toggle">
+                            <input type="checkbox" id="thinking-correctText">
+                            <span>Thinking</span>
+                        </label>
+                    </div>
+                    <div class="m3-select-wrapper">
+                        <select id="model-correctText"></select>
+                    </div>
+                </div>
+
+                <div class="m3-divider"></div>
+
+                <!-- Başlık Düzeltme -->
+                <div class="m3-list-item column-align">
+                    <div class="row-spread">
+                        <div class="item-headline">Başlık Düzeltme</div>
+                        <label class="chip-toggle">
+                            <input type="checkbox" id="thinking-editTitle">
+                            <span>Thinking</span>
+                        </label>
+                    </div>
+                    <div class="m3-select-wrapper">
+                        <select id="model-editTitle"></select>
+                    </div>
+                </div>
+
+                <div class="m3-divider"></div>
+
+                 <!-- Başlık Üretme -->
+                <div class="m3-list-item column-align">
+                    <div class="row-spread">
+                        <div class="item-headline">Başlık Üretme</div>
+                        <label class="chip-toggle">
+                            <input type="checkbox" id="thinking-generateTitles">
+                            <span>Thinking</span>
+                        </label>
+                    </div>
+                    <div class="m3-select-wrapper">
+                        <select id="model-generateTitles"></select>
+                    </div>
+                </div>
+
+                <div class="m3-divider"></div>
+
+                 <!-- Özel Alanlar -->
+                <div class="m3-list-item column-align">
+                    <div class="row-spread">
+                        <div class="item-headline">Özel Alanlar</div>
+                        <label class="chip-toggle">
+                            <input type="checkbox" id="thinking-correctCustomFields">
+                            <span>Thinking</span>
+                        </label>
+                    </div>
+                    <div class="m3-select-wrapper">
+                        <select id="model-correctCustomFields"></select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section: Formatting -->
+            <div class="m3-label-text">Hızlı Biçimlendirme</div>
+            <div class="m3-surface-container padding-16">
+                <div class="chips-wrap">
+                    <label class="filter-chip"><input type="checkbox" id="use-bold"><span>Kalın</span></label>
+                    <label class="filter-chip"><input type="checkbox" id="use-italic"><span>İtalik</span></label>
+                    <label class="filter-chip"><input type="checkbox" id="use-underline"><span>Altı Çizili</span></label>
+                    <label class="filter-chip"><input type="checkbox" id="use-code"><span>Kod</span></label>
+                    <label class="filter-chip"><input type="checkbox" id="use-spoiler"><span>Spoiler</span></label>
+                    <label class="filter-chip"><input type="checkbox" id="use-lists"><span>Liste</span></label>
+                </div>
+            </div>
+
+            <!-- Section: Shortcuts -->
+            <div class="m3-label-text">Kısayollar</div>
+            <div class="m3-surface-container">
+                <div class="m3-list-item">
+                    <div class="text-content">
+                        <div class="item-headline">Tümünü Düzelt</div>
+                    </div>
+                    <div class="shortcut-display">
+                        <kbd id="shortcut-correct-all">Alt+T</kbd>
+                        <a href="#" class="edit-link">Düzenle</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="spacer-bottom"></div>
+        </section>
+
+        <!-- === PROMPTS PAGE === -->
+        <section id="prompts" class="page">
+            <div class="prompt-group">
+                <div class="m3-label-text">Ana Metin</div>
+                <div class="m3-text-field">
+                    <textarea id="prompt-correct-text" spellcheck="false"></textarea>
+                </div>
+            </div>
+            
+            <div class="prompt-group">
+                <div class="m3-label-text">Başlık Düzeltme</div>
+                <div class="m3-text-field">
+                    <textarea id="prompt-edit-title" spellcheck="false"></textarea>
+                </div>
+            </div>
+            
+            <div class="prompt-group">
+                <div class="m3-label-text">Başlık Oluşturma</div>
+                <div class="m3-text-field">
+                    <textarea id="prompt-generate-titles" spellcheck="false"></textarea>
+                </div>
+            </div>
+
+            <div class="prompt-group">
+                <div class="m3-label-text">Bilgi Kutuları</div>
+                <div class="m3-text-field">
+                    <textarea id="prompt-correct-custom-fields" spellcheck="false"></textarea>
+                </div>
+            </div>
+
+            <div class="m3-divider mt-12 mb-4"></div>
+            
+            <div class="m3-label-text">Biçimlendirme Talimatları</div>
+            
+            <div class="prompt-group">
+                <div class="m3-label-text">Kalın (Bold)</div>
+                <div class="m3-text-field">
+                    <textarea id="prompt-fmt-bold" spellcheck="false"></textarea>
+                </div>
+            </div>
+            <div class="prompt-group">
+                <div class="m3-label-text">İtalik (Italic)</div>
+                <div class="m3-text-field">
+                    <textarea id="prompt-fmt-italic" spellcheck="false"></textarea>
+                </div>
+            </div>
+            <div class="prompt-group">
+                <div class="m3-label-text">Altı Çizili (Underline)</div>
+                <div class="m3-text-field">
+                    <textarea id="prompt-fmt-underline" spellcheck="false"></textarea>
+                </div>
+            </div>
+            <div class="prompt-group">
+                <div class="m3-label-text">Kod Bloğu</div>
+                <div class="m3-text-field">
+                    <textarea id="prompt-fmt-code" spellcheck="false"></textarea>
+                </div>
+            </div>
+            <div class="prompt-group">
+                <div class="m3-label-text">Liste</div>
+                <div class="m3-text-field">
+                    <textarea id="prompt-fmt-lists" spellcheck="false"></textarea>
+                </div>
+            </div>
+            <div class="prompt-group">
+                <div class="m3-label-text">Spoiler</div>
+                <div class="m3-text-field">
+                    <textarea id="prompt-fmt-spoiler" spellcheck="false"></textarea>
+                </div>
+            </div>
+
+            <button id="reset-prompts-button" class="m3-filled-tonal-button danger">
+                Varsayılanlara Sıfırla
+            </button>
+            <div class="spacer-bottom"></div>
+        </section>
+
+        <!-- === API PAGE === -->
+        <section id="api" class="page">
+            <div class="m3-surface-container padding-16">
+                <div class="item-headline">API Anahtarları</div>
+                <div class="item-support mt-4">OpenAI API anahtarınızı ekleyin. Anahtar yalnızca bu cihazdaki eklenti depolamasında tutulur.</div>
+                
+                <div class="api-add-row mt-12">
+                    <div class="m3-text-field single-line">
+                        <input type="password" id="api-key-input" placeholder="Anahtar yapıştır...">
+                    </div>
+                    <button id="add-key-button" class="m3-fab-mini">+</button>
+                </div>
+
+                <div class="m3-divider mt-12 mb-4"></div>
+
+                <ul id="api-key-list" class="api-list">
+                    <!-- Javascript ile doldurulacak -->
+                </ul>
+            </div>
+        </section>
+
+        <!-- Dev Mode Toast -->
+        <div id="dev-toast" class="popup-toast">Geliştirici Seçenekleri Etkinleştirildi</div>
+
+    </main>
+
+    <script type="module" src="popup.js"></script>
+</body>
+</html>
